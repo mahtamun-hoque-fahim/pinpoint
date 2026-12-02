@@ -23,12 +23,7 @@
         "shadow": false,
         "skipTaskbar": true,
         "alwaysOnTop": false,
-        "alwaysOnBottom": true,
-        "windowEffects": {
-          "effects": [
-            "acrylic"
-          ]
-        }
+        "alwaysOnBottom": true
       }
     ],
     "security": {

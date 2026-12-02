@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: "Google Sans", "Google Sans Text", system-ui, sans-serif;
-  --color-surface: rgb(16 18 17 / 0.78);
+  --color-surface: rgb(16 18 17 / 0.3);
   --color-ink: #e8ece9;
   --color-muted: #8a938e;
   --color-line: rgb(255 255 255 / 0.08);
