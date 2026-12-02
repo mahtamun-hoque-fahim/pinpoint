@@ -83,7 +83,7 @@ function Widget({ current, saving, onDone }: { current: Current; saving: boolean
           disabled={saving}
           aria-label="Mark step done"
           title="Done"
-          className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-accent text-[#0c1510] transition hover:brightness-110 active:scale-95 disabled:opacity-50"
+          className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-accent text-on-accent transition hover:brightness-110 active:scale-95 disabled:opacity-50"
         >
           {saving ? <LoaderCircle size={18} className="animate-spin" /> : <Check size={18} strokeWidth={2.5} />}
         </button>

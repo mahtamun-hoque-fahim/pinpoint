@@ -7,6 +7,17 @@
   --color-muted: #8a938e;
   --color-line: rgb(255 255 255 / 0.08);
   --color-accent: #5fd39a;
+  --color-on-accent: #0c1510;
+}
+
+/* Set from the OS theme in main.tsx; dark is the default above. */
+:root[data-theme="light"] {
+  --color-surface: rgb(246 248 247 / 0.7);
+  --color-ink: #15201a;
+  --color-muted: #5b6660;
+  --color-line: rgb(0 0 0 / 0.08);
+  --color-accent: #1e9a5e;
+  --color-on-accent: #ffffff;
 }
 
 html,
