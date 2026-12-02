@@ -1,0 +1,414 @@
+{
+  "phases": [
+    {
+      "id": "cs50p",
+      "title": "CS50P",
+      "steps": [
+        {
+          "id": "cs50p-ps5-twttr",
+          "title": "PS5 twttr",
+          "course": "CS50P",
+          "status": "done",
+          "doneAt": null
+        },
+        {
+          "id": "cs50p-ps5-bank",
+          "title": "PS5 bank",
+          "course": "CS50P",
+          "status": "done",
+          "doneAt": null
+        },
+        {
+          "id": "cs50p-ps5-plates",
+          "title": "PS5 plates",
+          "course": "CS50P",
+          "status": "done",
+          "doneAt": null
+        },
+        {
+          "id": "cs50p-ps5-fuel",
+          "title": "PS5 fuel",
+          "course": "CS50P",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "cs50p-week-6-file-i-o",
+          "title": "Week 6 File I/O",
+          "course": "CS50P",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "cs50p-week-7-regex",
+          "title": "Week 7 Regex",
+          "course": "CS50P",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "cs50p-week-8-oop",
+          "title": "Week 8 OOP",
+          "course": "CS50P",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "cs50p-week-9-et-cetera",
+          "title": "Week 9 Et Cetera",
+          "course": "CS50P",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "cs50p-final-project",
+          "title": "Final Project",
+          "course": "CS50P",
+          "status": "todo",
+          "doneAt": null
+        }
+      ]
+    },
+    {
+      "id": "parallel",
+      "title": "Parallel track",
+      "steps": [
+        {
+          "id": "parallel-part-0",
+          "title": "Part 0",
+          "course": "Full Stack Open",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "parallel-part-1",
+          "title": "Part 1",
+          "course": "Full Stack Open",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "parallel-part-2",
+          "title": "Part 2",
+          "course": "Full Stack Open",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "parallel-part-3",
+          "title": "Part 3",
+          "course": "Full Stack Open",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "parallel-part-4",
+          "title": "Part 4",
+          "course": "Full Stack Open",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "parallel-part-5",
+          "title": "Part 5",
+          "course": "Full Stack Open",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "parallel-core",
+          "title": "Core",
+          "course": "javascript.info",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "parallel-30-projects",
+          "title": "30 projects",
+          "course": "JavaScript30",
+          "status": "todo",
+          "doneAt": null
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "title": "Bridge",
+      "steps": [
+        {
+          "id": "bridge-video-1-sitting-1",
+          "title": "Video 1, sitting 1",
+          "course": "Neural Networks: Zero to Hero",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "bridge-video-1-sitting-2",
+          "title": "Video 1, sitting 2",
+          "course": "Neural Networks: Zero to Hero",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "bridge-video-1-sitting-3",
+          "title": "Video 1, sitting 3",
+          "course": "Neural Networks: Zero to Hero",
+          "status": "todo",
+          "doneAt": null
+        }
+      ]
+    },
+    {
+      "id": "cs50ai",
+      "title": "CS50AI",
+      "steps": [
+        {
+          "id": "cs50ai-lecture-0-projects",
+          "title": "Lecture 0 + projects",
+          "course": "CS50AI",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "cs50ai-lecture-1-projects",
+          "title": "Lecture 1 + projects",
+          "course": "CS50AI",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "cs50ai-lecture-2-projects",
+          "title": "Lecture 2 + projects",
+          "course": "CS50AI",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "cs50ai-lecture-3-projects",
+          "title": "Lecture 3 + projects",
+          "course": "CS50AI",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "cs50ai-lecture-4-projects",
+          "title": "Lecture 4 + projects",
+          "course": "CS50AI",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "cs50ai-lecture-5-projects",
+          "title": "Lecture 5 + projects",
+          "course": "CS50AI",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "cs50ai-lecture-6-projects",
+          "title": "Lecture 6 + projects",
+          "course": "CS50AI",
+          "status": "todo",
+          "doneAt": null
+        }
+      ]
+    },
+    {
+      "id": "kaggle",
+      "title": "Kaggle",
+      "steps": [
+        {
+          "id": "kaggle-intro-to-machine-learning",
+          "title": "Intro to Machine Learning",
+          "course": "Kaggle Learn",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "kaggle-intermediate-machine-learning",
+          "title": "Intermediate Machine Learning",
+          "course": "Kaggle Learn",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "kaggle-intro-to-deep-learning",
+          "title": "Intro to Deep Learning",
+          "course": "Kaggle Learn",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "kaggle-natural-language-processing",
+          "title": "Natural Language Processing",
+          "course": "Kaggle Learn",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "kaggle-intro-to-ai-ethics",
+          "title": "Intro to AI Ethics",
+          "course": "Kaggle Learn",
+          "status": "todo",
+          "doneAt": null
+        }
+      ]
+    },
+    {
+      "id": "huggingface",
+      "title": "HuggingFace",
+      "steps": [
+        {
+          "id": "huggingface-chapter-1",
+          "title": "Chapter 1",
+          "course": "HF LLM Course",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "huggingface-chapter-3-fine-tune",
+          "title": "Chapter 3: fine-tune",
+          "course": "HF LLM Course",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "huggingface-agents-course-to-certificate",
+          "title": "Agents Course to certificate",
+          "course": "HF Agents Course",
+          "status": "todo",
+          "doneAt": null
+        }
+      ]
+    },
+    {
+      "id": "rag",
+      "title": "RAG sequence",
+      "steps": [
+        {
+          "id": "rag-rag-basics",
+          "title": "RAG Basics",
+          "course": "RAG sequence",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "rag-mastering-langchain",
+          "title": "Mastering LangChain",
+          "course": "RAG sequence",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "rag-advanced-rag",
+          "title": "Advanced RAG",
+          "course": "RAG sequence",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "rag-rag-evaluation",
+          "title": "RAG Evaluation",
+          "course": "RAG sequence",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "rag-llm-agents",
+          "title": "LLM Agents",
+          "course": "RAG sequence",
+          "status": "todo",
+          "doneAt": null
+        }
+      ]
+    },
+    {
+      "id": "agentic",
+      "title": "Agentic block",
+      "steps": [
+        {
+          "id": "agentic-agentic-ai",
+          "title": "Agentic AI",
+          "course": "DeepLearning.AI (Andrew Ng)",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "agentic-mcp-fundamentals",
+          "title": "MCP Fundamentals",
+          "course": "MCP",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "agentic-ai-agents-with-node-ts",
+          "title": "AI Agents with Node/TS",
+          "course": "Agents in TypeScript",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "agentic-crewai-multi-agent",
+          "title": "CrewAI Multi-Agent",
+          "course": "CrewAI",
+          "status": "todo",
+          "doneAt": null
+        }
+      ]
+    },
+    {
+      "id": "portfolio",
+      "title": "Portfolio",
+      "steps": [
+        {
+          "id": "portfolio-shared-foundations",
+          "title": "Shared foundations",
+          "course": "Portfolio",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "portfolio-rag-project",
+          "title": "RAG project",
+          "course": "Portfolio",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "portfolio-eval-harness",
+          "title": "Eval harness",
+          "course": "Portfolio",
+          "status": "todo",
+          "doneAt": null
+        }
+      ]
+    },
+    {
+      "id": "career",
+      "title": "Career prep",
+      "steps": [
+        {
+          "id": "career-system-design-playbook",
+          "title": "System design playbook",
+          "course": "Career prep",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "career-outreachy-application",
+          "title": "Outreachy application",
+          "course": "Open source programs",
+          "status": "todo",
+          "doneAt": null
+        },
+        {
+          "id": "career-lfx-application",
+          "title": "LFX application",
+          "course": "Open source programs",
+          "status": "todo",
+          "doneAt": null
+        }
+      ]
+    }
+  ]
+}
