@@ -4,21 +4,30 @@ use std::{fs, path::PathBuf, thread, time::Duration};
 use tauri::{Emitter, Manager, WindowEvent};
 use tauri_plugin_window_state::{AppHandleExt, StateFlags};
 
-// shortcut: path is fixed at compile time to the repo checkout, move to app data dir if the app is ever distributed
-fn roadmap_path() -> PathBuf {
-    PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../roadmap.json"))
+/// The repo's roadmap.json, baked in as the starting copy for a fresh install.
+const SEED_ROADMAP: &str = include_str!("../../roadmap.json");
+
+/// roadmap.json in the per-user app data folder, created from the seed on first run.
+fn roadmap_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    let dir = app.path().app_data_dir().map_err(|e| format!("app data dir: {e}"))?;
+    let path = dir.join("roadmap.json");
+    if !path.exists() {
+        fs::create_dir_all(&dir).map_err(|e| format!("create {}: {e}", dir.display()))?;
+        fs::write(&path, SEED_ROADMAP).map_err(|e| format!("seed roadmap.json: {e}"))?;
+    }
+    Ok(path)
 }
 
 #[tauri::command]
-fn load_roadmap() -> Result<String, String> {
-    fs::read_to_string(roadmap_path()).map_err(|e| format!("read roadmap.json: {e}"))
+fn load_roadmap(app: tauri::AppHandle) -> Result<String, String> {
+    fs::read_to_string(roadmap_path(&app)?).map_err(|e| format!("read roadmap.json: {e}"))
 }
 
 #[tauri::command]
 fn save_roadmap(app: tauri::AppHandle, json: String) -> Result<(), String> {
     // Refuse to overwrite the source of truth with invalid JSON.
     serde_json::from_str::<serde_json::Value>(&json).map_err(|e| format!("invalid JSON: {e}"))?;
-    let path = roadmap_path();
+    let path = roadmap_path(&app)?;
     let tmp = path.with_extension("json.tmp");
     fs::write(&tmp, json).map_err(|e| format!("write temp file: {e}"))?;
     // Rename so a crash mid-write never leaves a half-written roadmap.json.
@@ -37,6 +46,7 @@ fn accent_color() -> Option<String> {
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_autostart::Builder::new().build())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(
             // Only geometry: restoring all flags re-applied stale "decorations" to the frameless settings window.
             tauri_plugin_window_state::Builder::new()
@@ -52,6 +62,18 @@ pub fn run() {
                 if !autostart.is_enabled().unwrap_or(false) {
                     let _ = autostart.enable();
                 }
+
+                // Silent auto-update on launch; failures (offline, no release yet) are ignored.
+                use tauri_plugin_updater::UpdaterExt;
+                let handle = app.handle().clone();
+                tauri::async_runtime::spawn(async move {
+                    let Ok(updater) = handle.updater() else { return };
+                    if let Ok(Some(update)) = updater.check().await {
+                        if update.download_and_install(|_, _| {}, || {}).await.is_ok() {
+                            handle.restart();
+                        }
+                    }
+                });
             }
             // shortcut: polls every 3s instead of hooking OS change notifications, fine for one tiny widget
             let handle = app.handle().clone();
