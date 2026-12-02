@@ -23,7 +23,8 @@
         "shadow": false,
         "skipTaskbar": true,
         "alwaysOnTop": false,
-        "alwaysOnBottom": true
+        "alwaysOnBottom": true,
+        "focus": false
       }
     ],
     "security": {
