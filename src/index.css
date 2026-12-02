@@ -6,8 +6,13 @@
   --color-ink: #e8ece9;
   --color-muted: #8a938e;
   --color-line: rgb(255 255 255 / 0.08);
-  --color-accent: #5fd39a;
+  /* --sys-accent is the OS accent, set in main.tsx; lightness is clamped per theme so text stays readable. */
+  --color-accent: oklch(from var(--sys-accent) max(l, 0.72) c h);
   --color-on-accent: #0c1510;
+}
+
+:root {
+  --sys-accent: #5fd39a;
 }
 
 /* Set from the OS theme in main.tsx; dark is the default above. */
@@ -16,7 +21,7 @@
   --color-ink: #15201a;
   --color-muted: #5b6660;
   --color-line: rgb(0 0 0 / 0.08);
-  --color-accent: #1e9a5e;
+  --color-accent: oklch(from var(--sys-accent) min(l, 0.52) c h);
   --color-on-accent: #ffffff;
 }
 

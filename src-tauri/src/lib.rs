@@ -1,5 +1,7 @@
-use std::{fs, path::PathBuf};
-use tauri::{Manager, WindowEvent};
+mod accent;
+
+use std::{fs, path::PathBuf, thread, time::Duration};
+use tauri::{Emitter, Manager, WindowEvent};
 use tauri_plugin_window_state::{AppHandleExt, StateFlags};
 
 // shortcut: path is fixed at compile time to the repo checkout, move to app data dir if the app is ever distributed
@@ -23,6 +25,11 @@ fn save_roadmap(json: String) -> Result<(), String> {
     fs::rename(&tmp, &path).map_err(|e| format!("replace roadmap.json: {e}"))
 }
 
+#[tauri::command]
+fn accent_color() -> Option<String> {
+    accent::read()
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -38,7 +45,19 @@ pub fn run() {
                     let _ = autostart.enable();
                 }
             }
-            let _ = app;
+            // shortcut: polls every 3s instead of hooking OS change notifications, fine for one tiny widget
+            let handle = app.handle().clone();
+            thread::spawn(move || {
+                let mut last = accent::read();
+                loop {
+                    thread::sleep(Duration::from_secs(3));
+                    let now = accent::read();
+                    if now != last {
+                        let _ = handle.emit("accent-changed", &now);
+                        last = now;
+                    }
+                }
+            });
             Ok(())
         })
         .on_window_event(|window, event| {
@@ -47,7 +66,7 @@ pub fn run() {
                 let _ = window.app_handle().save_window_state(StateFlags::POSITION);
             }
         })
-        .invoke_handler(tauri::generate_handler![load_roadmap, save_roadmap])
+        .invoke_handler(tauri::generate_handler![load_roadmap, save_roadmap, accent_color])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
