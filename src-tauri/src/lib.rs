@@ -37,7 +37,12 @@ fn accent_color() -> Option<String> {
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_autostart::Builder::new().build())
-        .plugin(tauri_plugin_window_state::Builder::new().build())
+        .plugin(
+            // Only geometry: restoring all flags re-applied stale "decorations" to the frameless settings window.
+            tauri_plugin_window_state::Builder::new()
+                .with_state_flags(StateFlags::POSITION | StateFlags::SIZE)
+                .build(),
+        )
         .setup(|app| {
             // Only the release exe registers itself; a dev build would point login at target/debug.
             #[cfg(not(debug_assertions))]
