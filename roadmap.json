@@ -29,8 +29,8 @@
           "id": "cs50p-ps5-fuel",
           "title": "PS5 fuel",
           "course": "CS50P",
-          "status": "todo",
-          "doneAt": null
+          "status": "done",
+          "doneAt": "2026-12-02T13:04:46.017Z"
         },
         {
           "id": "cs50p-week-6-file-i-o",
