@@ -15,14 +15,17 @@ fn load_roadmap() -> Result<String, String> {
 }
 
 #[tauri::command]
-fn save_roadmap(json: String) -> Result<(), String> {
+fn save_roadmap(app: tauri::AppHandle, json: String) -> Result<(), String> {
     // Refuse to overwrite the source of truth with invalid JSON.
     serde_json::from_str::<serde_json::Value>(&json).map_err(|e| format!("invalid JSON: {e}"))?;
     let path = roadmap_path();
     let tmp = path.with_extension("json.tmp");
     fs::write(&tmp, json).map_err(|e| format!("write temp file: {e}"))?;
     // Rename so a crash mid-write never leaves a half-written roadmap.json.
-    fs::rename(&tmp, &path).map_err(|e| format!("replace roadmap.json: {e}"))
+    fs::rename(&tmp, &path).map_err(|e| format!("replace roadmap.json: {e}"))?;
+    // Keep the widget and settings windows in sync.
+    let _ = app.emit("roadmap-changed", ());
+    Ok(())
 }
 
 #[tauri::command]

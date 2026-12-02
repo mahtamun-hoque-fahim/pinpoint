@@ -1,36 +1,60 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { Check, CircleAlert, Flag, LoaderCircle } from "lucide-react";
-import { getCurrent, markDone, type Current, type Roadmap } from "./roadmap";
+import { listen } from "@tauri-apps/api/event";
+import { WebviewWindow } from "@tauri-apps/api/webviewWindow";
+import { Check, ChevronLeft, ChevronRight, CircleAlert, Flag, LoaderCircle, LocateFixed, Settings } from "lucide-react";
+import { currentIndex, flatten, markDone, viewAt, type Roadmap } from "./roadmap";
+
+async function openSettings() {
+  const existing = await WebviewWindow.getByLabel("settings");
+  if (existing) return existing.setFocus();
+  new WebviewWindow("settings", {
+    url: "index.html?view=settings",
+    title: "pinpoint settings",
+    width: 560,
+    height: 640,
+    minWidth: 420,
+    minHeight: 360,
+  });
+}
 
 export default function App() {
   const [roadmap, setRoadmap] = useState<Roadmap | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  // null follows the current step; a number is a step the user browsed to.
+  const [viewIndex, setViewIndex] = useState<number | null>(null);
 
-  useEffect(() => {
+  const load = useCallback(() => {
     invoke<string>("load_roadmap")
-      .then((raw) => setRoadmap(JSON.parse(raw)))
+      .then((raw) => {
+        setRoadmap(JSON.parse(raw));
+        setError(null);
+      })
       .catch((e) => setError(String(e)));
   }, []);
 
-  let current: Current | null = null;
-  let viewError = error;
-  if (roadmap && !viewError) {
-    try {
-      current = getCurrent(roadmap);
-    } catch (e) {
-      viewError = String(e);
-    }
-  }
+  useEffect(() => {
+    load();
+    const off = listen("roadmap-changed", () => {
+      setViewIndex(null);
+      load();
+    });
+    return () => void off.then((f) => f());
+  }, [load]);
 
-  async function done() {
-    if (!roadmap || !current || saving) return;
+  const total = roadmap ? flatten(roadmap).length : 0;
+  const cur = roadmap ? currentIndex(roadmap) : -1;
+  const index = viewIndex === null ? cur : Math.min(viewIndex, total - 1);
+
+  async function done(stepId: string) {
+    if (!roadmap || saving) return;
     setSaving(true);
     try {
-      const next = markDone(roadmap, current.step.id, new Date());
+      const next = markDone(roadmap, stepId, new Date());
       await invoke("save_roadmap", { json: JSON.stringify(next, null, 2) + "\n" });
       setRoadmap(next);
+      setViewIndex(null);
     } catch (e) {
       setError(String(e));
     } finally {
@@ -38,65 +62,100 @@ export default function App() {
     }
   }
 
+  let body: ReactNode;
+  if (error) body = <Message icon={<CircleAlert size={18} className="text-accent" />} text={error} />;
+  else if (!roadmap) body = <Message icon={<LoaderCircle size={18} className="animate-spin text-muted" />} text="Loading" />;
+  else if (index === -1 || total === 0) body = <Message icon={<Flag size={18} className="text-accent" />} text="Roadmap complete" />;
+
+  const view = !body && roadmap ? viewAt(roadmap, index) : null;
+  const isDone = view?.step.status === "done";
+
   return (
     <main
       data-tauri-drag-region
       className="flex h-full flex-col rounded-2xl border border-line bg-surface p-4 font-sans text-ink"
     >
-      {viewError ? (
-        <Message icon={<CircleAlert size={18} className="text-accent" />} text={viewError} />
-      ) : !roadmap ? (
-        <Message icon={<LoaderCircle size={18} className="animate-spin text-muted" />} text="Loading" />
-      ) : !current ? (
-        <Message icon={<Flag size={18} className="text-accent" />} text="Roadmap complete" />
-      ) : (
-        <Widget current={current} saving={saving} onDone={done} />
-      )}
+      <header data-tauri-drag-region className="flex items-center gap-1 text-[11px] tracking-wide text-muted">
+        <span className="pointer-events-none min-w-0 flex-1 truncate uppercase">{view?.phase.title ?? "pinpoint"}</span>
+        {view && (
+          <span className="pointer-events-none mr-1 tabular-nums">
+            {view.phaseDone}/{view.phaseTotal}
+          </span>
+        )}
+        {view && index !== cur && cur !== -1 && (
+          <IconButton label="Back to current step" onClick={() => setViewIndex(null)}>
+            <LocateFixed size={14} />
+          </IconButton>
+        )}
+        {roadmap && total > 0 && (
+          <>
+            <IconButton label="Previous step" disabled={index <= 0} onClick={() => setViewIndex(Math.max(0, (index === -1 ? total : index) - 1))}>
+              <ChevronLeft size={16} />
+            </IconButton>
+            <IconButton label="Next step" disabled={index === -1 || index >= total - 1} onClick={() => setViewIndex(index + 1)}>
+              <ChevronRight size={16} />
+            </IconButton>
+          </>
+        )}
+        <IconButton label="Settings" onClick={openSettings}>
+          <Settings size={14} />
+        </IconButton>
+      </header>
+
+      {body ??
+        (view && (
+          <>
+            <div className="pointer-events-none mt-1.5 h-[3px] overflow-hidden rounded-full bg-line">
+              <div
+                className="h-full rounded-full bg-accent transition-[width] duration-500"
+                style={{ width: `${(view.phaseDone / view.phaseTotal) * 100}%` }}
+              />
+            </div>
+
+            <div data-tauri-drag-region className="mt-3 flex flex-1 items-start justify-between gap-3">
+              <div className="pointer-events-none min-w-0">
+                <p className="text-[11px] font-medium text-accent">{view.step.course}</p>
+                <h1 className={`mt-0.5 line-clamp-2 text-xl leading-tight font-semibold ${isDone ? "text-muted line-through" : ""}`}>
+                  {view.step.title}
+                </h1>
+              </div>
+              <button
+                onClick={() => done(view.step.id)}
+                disabled={saving || isDone}
+                aria-label={isDone ? "Step already done" : "Mark step done"}
+                title={isDone ? "Done" : "Mark done"}
+                className={`grid size-9 shrink-0 cursor-pointer place-items-center rounded-full transition active:scale-95 disabled:cursor-default ${
+                  isDone ? "border border-accent text-accent" : "bg-accent text-on-accent hover:brightness-110 disabled:opacity-50"
+                }`}
+              >
+                {saving ? <LoaderCircle size={18} className="animate-spin" /> : <Check size={18} strokeWidth={2.5} />}
+              </button>
+            </div>
+
+            <ul className="pointer-events-none space-y-0.5 text-[13px]">
+              {view.upcoming.map((s, i) => (
+                <li key={s.id} className={`truncate ${i === 0 ? "text-muted" : "text-muted/50"}`}>
+                  {s.title}
+                </li>
+              ))}
+            </ul>
+          </>
+        ))}
     </main>
   );
 }
 
-function Widget({ current, saving, onDone }: { current: Current; saving: boolean; onDone: () => void }) {
-  const { phase, step, phaseDone, phaseTotal, upcoming } = current;
+function IconButton({ label, onClick, disabled, children }: { label: string; onClick: () => void; disabled?: boolean; children: ReactNode }) {
   return (
-    <>
-      <header data-tauri-drag-region className="pointer-events-none flex items-baseline justify-between text-[11px] tracking-wide text-muted">
-        <span className="truncate uppercase">{phase.title}</span>
-        <span className="tabular-nums">
-          {phaseDone}/{phaseTotal}
-        </span>
-      </header>
-      <div className="pointer-events-none mt-1.5 h-[3px] overflow-hidden rounded-full bg-line">
-        <div
-          className="h-full rounded-full bg-accent transition-[width] duration-500"
-          style={{ width: `${(phaseDone / phaseTotal) * 100}%` }}
-        />
-      </div>
-
-      <div data-tauri-drag-region className="mt-3 flex flex-1 items-start justify-between gap-3">
-        <div className="pointer-events-none min-w-0">
-          <p className="text-[11px] font-medium text-accent">{step.course}</p>
-          <h1 className="mt-0.5 line-clamp-2 text-xl leading-tight font-semibold">{step.title}</h1>
-        </div>
-        <button
-          onClick={onDone}
-          disabled={saving}
-          aria-label="Mark step done"
-          title="Done"
-          className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-accent text-on-accent transition hover:brightness-110 active:scale-95 disabled:opacity-50"
-        >
-          {saving ? <LoaderCircle size={18} className="animate-spin" /> : <Check size={18} strokeWidth={2.5} />}
-        </button>
-      </div>
-
-      <ul className="pointer-events-none space-y-0.5 text-[13px]">
-        {upcoming.map((s, i) => (
-          <li key={s.id} className={`truncate ${i === 0 ? "text-muted" : "text-muted/50"}`}>
-            {s.title}
-          </li>
-        ))}
-      </ul>
-    </>
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+      title={label}
+      className="grid size-6 cursor-pointer place-items-center rounded-md text-muted transition hover:bg-line hover:text-ink disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
+    >
+      {children}
+    </button>
   );
 }
 

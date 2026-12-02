@@ -2,7 +2,9 @@
 
 @theme {
   --font-sans: "Google Sans", "Google Sans Text", system-ui, sans-serif;
-  --color-surface: rgb(16 18 17 / 0.7);
+  --color-surface: rgb(16 18 17 / var(--surface-alpha, 0.7));
+  --color-panel: #161918;
+  --color-field: rgb(255 255 255 / 0.05);
   --color-ink: #e8ece9;
   --color-muted: #8a938e;
   --color-line: rgb(255 255 255 / 0.08);
@@ -17,7 +19,9 @@
 
 /* Set from the OS theme in main.tsx; dark is the default above. */
 :root[data-theme="light"] {
-  --color-surface: rgb(246 248 247 / 0.7);
+  --color-surface: rgb(246 248 247 / var(--surface-alpha, 0.7));
+  --color-panel: #f4f6f5;
+  --color-field: rgb(0 0 0 / 0.04);
   --color-ink: #15201a;
   --color-muted: #5b6660;
   --color-line: rgb(0 0 0 / 0.08);

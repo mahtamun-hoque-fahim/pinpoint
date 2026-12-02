@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { getCurrent, markDone, type Roadmap } from "../src/roadmap.ts";
+import { currentIndex, getCurrent, markDone, viewAt, type Roadmap } from "../src/roadmap.ts";
 
 const step = (id: string, status: "todo" | "done") => ({ id, title: id, course: "C", status, doneAt: null });
 const fixture = (): Roadmap => ({
@@ -33,6 +33,15 @@ test("markDone sets status and doneAt without mutating input", () => {
   assert.equal(r.phases[0].steps[1].status, "todo");
   assert.deepEqual(next.phases[0].steps[1], { ...step("b", "done"), doneAt: now.toISOString() });
   assert.equal(getCurrent(next)!.step.id, "c");
+});
+
+test("viewAt browses any step, including done ones", () => {
+  const r = fixture();
+  assert.equal(currentIndex(r), 1);
+  const prev = viewAt(r, 0);
+  assert.equal(prev.step.id, "a");
+  assert.deepEqual(prev.upcoming.map((s) => s.id), ["b", "c"]);
+  assert.equal(viewAt(r, 3).upcoming.length, 0);
 });
 
 test("markDone throws on unknown id", () => {

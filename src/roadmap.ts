@@ -29,24 +29,33 @@ export interface Current {
   upcoming: Step[];
 }
 
-/**
- * The first "todo" step walking phases and steps in file order, plus its phase,
- * that phase's progress and the next 2 todo steps.
- * Returns null when every step is done.
- */
-export function getCurrent(roadmap: Roadmap): Current | null {
-  const todo = roadmap.phases.flatMap((phase) =>
-    phase.steps.filter((s) => s.status === "todo").map((step) => ({ phase, step })),
-  );
-  if (todo.length === 0) return null;
-  const { phase, step } = todo[0];
+/** Every step in file order with its phase. */
+export function flatten(roadmap: Roadmap): { phase: Phase; step: Step }[] {
+  return roadmap.phases.flatMap((phase) => phase.steps.map((step) => ({ phase, step })));
+}
+
+/** Index into flatten() of the first "todo" step, or -1 when every step is done. */
+export function currentIndex(roadmap: Roadmap): number {
+  return flatten(roadmap).findIndex((e) => e.step.status === "todo");
+}
+
+/** The step at flatten() index `i`, its phase progress and the next 2 todo steps after it. */
+export function viewAt(roadmap: Roadmap, i: number): Current {
+  const all = flatten(roadmap);
+  const { phase, step } = all[i];
   return {
     phase,
     step,
     phaseDone: phase.steps.filter((s) => s.status === "done").length,
     phaseTotal: phase.steps.length,
-    upcoming: todo.slice(1, 3).map((t) => t.step),
+    upcoming: all.slice(i + 1).filter((e) => e.step.status === "todo").slice(0, 2).map((e) => e.step),
   };
+}
+
+/** The first "todo" step with its progress, or null when every step is done. */
+export function getCurrent(roadmap: Roadmap): Current | null {
+  const i = currentIndex(roadmap);
+  return i === -1 ? null : viewAt(roadmap, i);
 }
 
 /**
