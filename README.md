@@ -1,5 +1,9 @@
 # pinpoint
 
+![Version](https://img.shields.io/github/v/release/mahtamun-hoque-fahim/pinpoint?style=flat-square&color=5fd39a)
+![License](https://img.shields.io/github/license/mahtamun-hoque-fahim/pinpoint?style=flat-square)
+![Stars](https://img.shields.io/github/stars/mahtamun-hoque-fahim/pinpoint?style=flat-square)
+
 A small desktop widget that shows the one next step in a learning roadmap, so there is never a "what do I do now?" moment.
 
 - The current step in large type, its course and phase, a phase progress bar, and the next two steps faded below.
@@ -58,4 +62,4 @@ git push origin v1.0.1
 
 The `release` workflow builds signed Windows and Linux installers and publishes them with `latest.json`, which installed copies check on launch. It needs the repo secrets `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
 
-Built with Tauri 2, React, TypeScript and Tailwind CSS.
+Built with Tauri 2, React, TypeScript and Tailwind CSS. MIT licensed.
