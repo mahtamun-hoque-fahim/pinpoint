@@ -48,7 +48,10 @@ test("markDone throws on unknown id", () => {
   assert.throws(() => markDone(fixture(), "nope", new Date()));
 });
 
-test("real roadmap.json has a current step", () => {
+test("real roadmap.json is well-formed", () => {
   const r: Roadmap = JSON.parse(readFileSync(new URL("../roadmap.json", import.meta.url), "utf8"));
-  assert.equal(getCurrent(r)!.step.title, "PS5 fuel");
+  const steps = r.phases.flatMap((p) => p.steps);
+  assert.ok(steps.length > 0);
+  assert.ok(steps.every((s) => s.status === "todo" || s.status === "done"));
+  assert.equal(new Set(steps.map((s) => s.id)).size, steps.length, "step ids are unique");
 });

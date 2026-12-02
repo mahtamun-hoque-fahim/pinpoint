@@ -64,9 +64,9 @@ pub fn run() {
             Ok(())
         })
         .on_window_event(|window, event| {
-            // Widget has no close button and dies on logoff, so save position whenever it moves.
-            if let WindowEvent::Moved(_) = event {
-                let _ = window.app_handle().save_window_state(StateFlags::POSITION);
+            // Widget has no close button and dies on logoff, so save geometry whenever it changes.
+            if matches!(event, WindowEvent::Moved(_) | WindowEvent::Resized(_)) {
+                let _ = window.app_handle().save_window_state(StateFlags::POSITION | StateFlags::SIZE);
             }
         })
         .invoke_handler(tauri::generate_handler![load_roadmap, save_roadmap, accent_color])

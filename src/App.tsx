@@ -11,10 +11,13 @@ async function openSettings() {
   new WebviewWindow("settings", {
     url: "index.html?view=settings",
     title: "pinpoint settings",
-    width: 560,
-    height: 640,
-    minWidth: 420,
-    minHeight: 360,
+    width: 680,
+    height: 680,
+    minWidth: 480,
+    minHeight: 420,
+    decorations: false,
+    transparent: true,
+    shadow: false,
   });
 }
 
@@ -73,7 +76,7 @@ export default function App() {
   return (
     <main
       data-tauri-drag-region
-      className="flex h-full flex-col rounded-2xl border border-line bg-surface p-4 font-sans text-ink"
+      className="flex h-full flex-col rounded-2xl border border-line bg-surface p-4 font-sans text-ink [@media(max-height:150px)]:p-3"
     >
       <header data-tauri-drag-region className="flex items-center gap-1 text-[11px] tracking-wide text-muted">
         <span className="pointer-events-none min-w-0 flex-1 truncate uppercase">{view?.phase.title ?? "pinpoint"}</span>
@@ -115,7 +118,7 @@ export default function App() {
             <div data-tauri-drag-region className="mt-3 flex flex-1 items-start justify-between gap-3">
               <div className="pointer-events-none min-w-0">
                 <p className="text-[11px] font-medium text-accent">{view.step.course}</p>
-                <h1 className={`mt-0.5 line-clamp-2 text-xl leading-tight font-semibold ${isDone ? "text-muted line-through" : ""}`}>
+                <h1 className={`mt-0.5 line-clamp-2 text-xl leading-tight font-semibold [@media(max-width:300px)]:text-lg [@media(max-height:150px)]:line-clamp-1 ${isDone ? "text-muted line-through" : ""}`}>
                   {view.step.title}
                 </h1>
               </div>
@@ -132,7 +135,7 @@ export default function App() {
               </button>
             </div>
 
-            <ul className="pointer-events-none space-y-0.5 text-[13px]">
+            <ul className="pointer-events-none space-y-0.5 text-[13px] [@media(max-height:185px)]:hidden">
               {view.upcoming.map((s, i) => (
                 <li key={s.id} className={`truncate ${i === 0 ? "text-muted" : "text-muted/50"}`}>
                   {s.title}

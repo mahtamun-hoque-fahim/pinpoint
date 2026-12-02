@@ -16,7 +16,7 @@
         "title": "pinpoint",
         "width": 340,
         "height": 220,
-        "resizable": false,
+        "resizable": true,
         "maximizable": false,
         "decorations": false,
         "transparent": true,
@@ -24,7 +24,9 @@
         "skipTaskbar": true,
         "alwaysOnTop": false,
         "alwaysOnBottom": true,
-        "focus": false
+        "focus": false,
+        "minWidth": 240,
+        "minHeight": 120
       }
     ],
     "security": {
