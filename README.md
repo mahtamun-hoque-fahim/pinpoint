@@ -11,7 +11,8 @@ A small desktop widget that shows the one next step in a learning roadmap, so th
 - Sits on the desktop below other windows, out of the taskbar, remembers its position and size, and starts at login.
 - Follows the system light/dark theme and accent colour, or your own choice in Settings.
 - Settings edits the roadmap: rename, tick off, add and delete steps and phases.
-- Updates itself from GitHub releases.
+- Tray icon: click to show or hide the widget; menu for Settings, Check for updates and Quit.
+- Updates itself from GitHub releases on launch, or on demand from the tray.
 
 Runs on Windows 10/11 and Ubuntu (GNOME).
 

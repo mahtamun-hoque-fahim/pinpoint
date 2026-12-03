@@ -1,6 +1,6 @@
 [package]
 name = "pinpoint"
-version = "1.0.0"
+version = "1.0.1"
 description = "Desktop next-step widget for a learning roadmap"
 authors = ["mahtamun-hoque-fahim"]
 edition = "2024"
