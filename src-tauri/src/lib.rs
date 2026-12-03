@@ -1,4 +1,5 @@
 mod accent;
+mod tray;
 
 use std::{fs, path::PathBuf, thread, time::Duration};
 use tauri::{Emitter, Manager, WindowEvent};
@@ -42,9 +43,27 @@ fn accent_color() -> Option<String> {
     accent::read()
 }
 
+/// Push the widget under every other window. A new window starts at the top of the
+/// z-order, and tao's always-on-bottom only corrects later z-order changes.
+#[cfg(windows)]
+pub(crate) fn sink(hwnd: tauri::Result<*mut std::ffi::c_void>) {
+    use std::ffi::c_void;
+    #[link(name = "user32")]
+    unsafe extern "system" {
+        fn SetWindowPos(hwnd: *mut c_void, after: *mut c_void, x: i32, y: i32, cx: i32, cy: i32, flags: u32) -> i32;
+    }
+    const HWND_BOTTOM: *mut c_void = 1 as _;
+    const SWP_NOSIZE_NOMOVE_NOACTIVATE: u32 = 0x0001 | 0x0002 | 0x0010;
+    if let Ok(hwnd) = hwnd {
+        unsafe { SetWindowPos(hwnd, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOSIZE_NOMOVE_NOACTIVATE) };
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        // Must be first: a second launch exits here instead of opening another widget.
+        .plugin(tauri_plugin_single_instance::init(|_, _, _| {}))
         .plugin(tauri_plugin_autostart::Builder::new().build())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(
@@ -54,6 +73,11 @@ pub fn run() {
                 .build(),
         )
         .setup(|app| {
+            tray::create(app)?;
+            #[cfg(windows)]
+            if let Some(main) = app.get_webview_window("main") {
+                sink(main.hwnd().map(|h| h.0));
+            }
             // Only the release exe registers itself; a dev build would point login at target/debug.
             #[cfg(not(debug_assertions))]
             {
@@ -91,6 +115,11 @@ pub fn run() {
             Ok(())
         })
         .on_window_event(|window, event| {
+            // Clicking the widget activates it, and Windows raises active windows.
+            #[cfg(windows)]
+            if window.label() == "main" && matches!(event, WindowEvent::Focused(true)) {
+                sink(window.hwnd().map(|h| h.0));
+            }
             // Widget has no close button and dies on logoff, so save geometry whenever it changes.
             if matches!(event, WindowEvent::Moved(_) | WindowEvent::Resized(_)) {
                 let _ = window.app_handle().save_window_state(StateFlags::POSITION | StateFlags::SIZE);

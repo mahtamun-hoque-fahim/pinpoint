@@ -39,11 +39,14 @@ export default function App() {
 
   useEffect(() => {
     load();
-    const off = listen("roadmap-changed", () => {
-      setViewIndex(null);
-      load();
-    });
-    return () => void off.then((f) => f());
+    const offs = [
+      listen("roadmap-changed", () => {
+        setViewIndex(null);
+        load();
+      }),
+      listen("open-settings", openSettings),
+    ];
+    return () => offs.forEach((off) => void off.then((f) => f()));
   }, [load]);
 
   const total = roadmap ? flatten(roadmap).length : 0;
